@@ -2,6 +2,10 @@
 
 > **DISCLAIMER**: This is provided as-is with absolutely no warranty or guarantee. Use at your own risk. This may break your system, eat your configs, set your GPU on fire, or summon an elder god. The author(s) take no responsibility for anything that happens as a result of using this software. You have been warned.
 
+This fork focuses on broader Linux distribution support, including first-class
+Fedora 44 Workstation support and an installer that works with `pacman`, `dnf`,
+or `apt`.
+
 ![Architecture Diagram](diagram.svg)
 
 Stream games from a headless Sway session using [Sunshine](https://github.com/LizardByte/Sunshine) and [Moonlight](https://moonlight-stream.org/), without disrupting your main desktop session. The installer keeps the headless Sunshine instance, pairing identity, credentials, apps, and ports separate from a normal Sunshine installation.
@@ -33,13 +37,14 @@ differently.
 ## Quick install
 
 ```bash
-git clone https://github.com/daaaaan/sunshine-headless-sway.git
+git clone https://github.com/liquizz/sunshine-headless-sway.git
 cd sunshine-headless-sway
 ./install.sh
 ```
 
 The install script will:
-- Install missing dependencies (`sway`, `swaybg`, `foot`, `xdg-desktop-portal-wlr`) via pacman, dnf, or apt
+- Install missing dependencies (`sway`, `swaybg`, `foot`, `xdg-desktop-portal-wlr`) via `pacman`, `dnf`, or `apt`
+- On Fedora, disable the unrelated LizardByte stable repositories while installing desktop dependencies with `dnf`, avoiding repository metadata conflicts
 - Auto-detect your desktop environment (GNOME or KDE) for input isolation
 - Auto-detect your Sunshine installation path
 - Detect the correct Wayland display number and user ID
